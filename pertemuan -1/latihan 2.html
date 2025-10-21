@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kalkulator sederhana</title>
+</head>
+<body>
+    <h3>Click tombol untuk melakukan operasi perhitungan</h3>
+
+    <p>
+        <input type="text" name="v1" id="v1" placeholder="Masukkan angka pertama">
+        <input type="text" name="v2" id="v2" placeholder="Masukkan angka kedua">
+    </p>
+
+    <p>
+        <button onclick="tambah()">+</button>
+        <button onclick="kurang()">-</button>
+        <button onclick="kali()">×</button>
+        <button onclick="bagi()">÷</button>
+    </p>
+
+    <p>Hasil: <span id="hasil">0</span></p>
+
+    <script>
+        function tambah() {
+            var x = parseFloat(document.getElementById('v1').value) || 0;
+            var y = parseFloat(document.getElementById('v2').value) || 0;
+            document.getElementById('hasil').textContent = x + y;
+        }
+        function kurang() {
+            var x = parseFloat(document.getElementById('v1').value) || 0;
+            var y = parseFloat(document.getElementById('v2').value) || 0;
+            document.getElementById('hasil').textContent = x - y;
+        }
+        function kali() {
+            var x = parseFloat(document.getElementById('v1').value) || 0;
+            var y = parseFloat(document.getElementById('v2').value) || 0;
+            document.getElementById('hasil').textContent = x * y;
+        }
+         function bagi() {
+            var x = parseFloat(document.getElementById('v1').value) || 0;
+            var y = parseFloat(document.getElementById('v2').value) || 0;
+            if (y === 0) {
+                document.getElementById('hasil').textContent = "Tidak bisa dibagi 0";
+            } else {
+                document.getElementById('hasil').textContent = x / y;
+            }
+        }
+    </script>
+
+</body>
+</html>
